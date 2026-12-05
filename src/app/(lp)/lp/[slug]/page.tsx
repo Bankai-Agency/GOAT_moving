@@ -30,9 +30,14 @@ import "../../lp4/styles/_lp2-invert.css";
 
 type Params = { slug: string };
 
+/* Portland has its own page next to this one (lp/movers-portland), on a
+   different design. A static segment wins over [slug], so its config is
+   simply left out of the pre-render list here. */
+const OWN_PAGE_SLUGS = new Set(["movers-portland"]);
+
 /** Pre-render every city at build time. */
 export function generateStaticParams() {
-  return cityLPs.map((c) => ({ slug: c.slug }));
+  return cityLPs.filter((c) => !OWN_PAGE_SLUGS.has(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
